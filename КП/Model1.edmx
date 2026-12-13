@@ -1,0 +1,764 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="Хранилище user50_dbModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="KURS_Dopusk_porody">
+          <Key>
+            <PropertyRef Name="Kod_vystavki" />
+            <PropertyRef Name="Kod_porody" />
+          </Key>
+          <Property Name="Kod_vystavki" Type="int" Nullable="false" />
+          <Property Name="Kod_porody" Type="int" Nullable="false" />
+          <Property Name="CreatedAt" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="KURS_Polzovatel">
+          <Key>
+            <PropertyRef Name="Kod_polzovatelya" />
+          </Key>
+          <Property Name="Kod_polzovatelya" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Login" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Parol_hash" Type="nvarchar" MaxLength="64" Nullable="false" />
+          <Property Name="Kod_roli" Type="int" Nullable="false" />
+          <Property Name="Kod_vladeltsa" Type="int" />
+        </EntityType>
+        <EntityType Name="KURS_Poroda">
+          <Key>
+            <PropertyRef Name="Kod_porody" />
+          </Key>
+          <Property Name="Kod_porody" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nazvanie" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Opisanie" Type="nvarchar" MaxLength="1000" />
+          <Property Name="Standart" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="KURS_Registratsiya">
+          <Key>
+            <PropertyRef Name="Kod_registratsii" />
+          </Key>
+          <Property Name="Kod_registratsii" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Kod_sobaki" Type="int" Nullable="false" />
+          <Property Name="Kod_vystavki" Type="int" Nullable="false" />
+          <Property Name="Data_zayavki" Type="datetime2" Precision="0" Nullable="false" />
+          <Property Name="Status" Type="nvarchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="KURS_Rezultat">
+          <Key>
+            <PropertyRef Name="Kod_rezultata" />
+          </Key>
+          <Property Name="Kod_rezultata" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Kod_registratsii" Type="int" Nullable="false" />
+          <Property Name="Otsenka" Type="nvarchar" MaxLength="50" />
+          <Property Name="Mesto" Type="int" />
+          <Property Name="Kommentariy" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="KURS_Rol">
+          <Key>
+            <PropertyRef Name="Kod_roli" />
+          </Key>
+          <Property Name="Kod_roli" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nazvanie_roli" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="KURS_Sobaka">
+          <Key>
+            <PropertyRef Name="Kod_sobaki" />
+          </Key>
+          <Property Name="Kod_sobaki" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Klichka" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Kod_porody" Type="int" Nullable="false" />
+          <Property Name="Kod_vladeltsa" Type="int" Nullable="false" />
+          <Property Name="Data_rozhdeniya" Type="date" Nullable="false" />
+          <Property Name="Okras" Type="nvarchar" MaxLength="100" />
+          <Property Name="Rodoslovnaya" Type="nvarchar" MaxLength="100" />
+          <Property Name="PhotoPath" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="KURS_Vladelec">
+          <Key>
+            <PropertyRef Name="Kod_vladeltsa" />
+          </Key>
+          <Property Name="Kod_vladeltsa" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Familiya" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Imya" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Otchestvo" Type="nvarchar" MaxLength="100" />
+          <Property Name="Telefon" Type="nvarchar" MaxLength="20" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" />
+          <Property Name="Adres" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="KURS_Vystavka">
+          <Key>
+            <PropertyRef Name="Kod_vystavki" />
+          </Key>
+          <Property Name="Kod_vystavki" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Naimenovanie" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="Data_provedeniya" Type="date" Nullable="false" />
+          <Property Name="Mesto_provedeniya" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="KURS_Zayavka_Usynovlenie">
+          <Key>
+            <PropertyRef Name="Kod_zayavki" />
+          </Key>
+          <Property Name="Kod_zayavki" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Kod_sobaki" Type="int" Nullable="false" />
+          <Property Name="Kod_vladeltsa" Type="int" Nullable="false" />
+          <Property Name="Data_zayavki" Type="datetime" Nullable="false" />
+          <Property Name="Status" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Kommentariy" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <Association Name="FK__KURS_Zaya__Kod_s__05E3CDB6">
+          <End Role="KURS_Sobaka" Type="Self.KURS_Sobaka" Multiplicity="1" />
+          <End Role="KURS_Zayavka_Usynovlenie" Type="Self.KURS_Zayavka_Usynovlenie" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KURS_Sobaka">
+              <PropertyRef Name="Kod_sobaki" />
+            </Principal>
+            <Dependent Role="KURS_Zayavka_Usynovlenie">
+              <PropertyRef Name="Kod_sobaki" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__KURS_Zaya__Kod_v__06D7F1EF">
+          <End Role="KURS_Vladelec" Type="Self.KURS_Vladelec" Multiplicity="1" />
+          <End Role="KURS_Zayavka_Usynovlenie" Type="Self.KURS_Zayavka_Usynovlenie" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KURS_Vladelec">
+              <PropertyRef Name="Kod_vladeltsa" />
+            </Principal>
+            <Dependent Role="KURS_Zayavka_Usynovlenie">
+              <PropertyRef Name="Kod_vladeltsa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Dopusk_Poroda">
+          <End Role="KURS_Poroda" Type="Self.KURS_Poroda" Multiplicity="1" />
+          <End Role="KURS_Dopusk_porody" Type="Self.KURS_Dopusk_porody" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KURS_Poroda">
+              <PropertyRef Name="Kod_porody" />
+            </Principal>
+            <Dependent Role="KURS_Dopusk_porody">
+              <PropertyRef Name="Kod_porody" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Dopusk_Vystavka">
+          <End Role="KURS_Vystavka" Type="Self.KURS_Vystavka" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="KURS_Dopusk_porody" Type="Self.KURS_Dopusk_porody" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KURS_Vystavka">
+              <PropertyRef Name="Kod_vystavki" />
+            </Principal>
+            <Dependent Role="KURS_Dopusk_porody">
+              <PropertyRef Name="Kod_vystavki" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Polzovatel_Rol1">
+          <End Role="KURS_Rol" Type="Self.KURS_Rol" Multiplicity="1" />
+          <End Role="KURS_Polzovatel" Type="Self.KURS_Polzovatel" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KURS_Rol">
+              <PropertyRef Name="Kod_roli" />
+            </Principal>
+            <Dependent Role="KURS_Polzovatel">
+              <PropertyRef Name="Kod_roli" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Polzovatel_Vladelec">
+          <End Role="KURS_Vladelec" Type="Self.KURS_Vladelec" Multiplicity="0..1" />
+          <End Role="KURS_Polzovatel" Type="Self.KURS_Polzovatel" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KURS_Vladelec">
+              <PropertyRef Name="Kod_vladeltsa" />
+            </Principal>
+            <Dependent Role="KURS_Polzovatel">
+              <PropertyRef Name="Kod_vladeltsa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Registratsiya_Sobaka">
+          <End Role="KURS_Sobaka" Type="Self.KURS_Sobaka" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="KURS_Registratsiya" Type="Self.KURS_Registratsiya" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KURS_Sobaka">
+              <PropertyRef Name="Kod_sobaki" />
+            </Principal>
+            <Dependent Role="KURS_Registratsiya">
+              <PropertyRef Name="Kod_sobaki" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Registratsiya_Vystavka">
+          <End Role="KURS_Vystavka" Type="Self.KURS_Vystavka" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="KURS_Registratsiya" Type="Self.KURS_Registratsiya" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KURS_Vystavka">
+              <PropertyRef Name="Kod_vystavki" />
+            </Principal>
+            <Dependent Role="KURS_Registratsiya">
+              <PropertyRef Name="Kod_vystavki" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Rezultat_Registratsiya">
+          <End Role="KURS_Registratsiya" Type="Self.KURS_Registratsiya" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="KURS_Rezultat" Type="Self.KURS_Rezultat" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KURS_Registratsiya">
+              <PropertyRef Name="Kod_registratsii" />
+            </Principal>
+            <Dependent Role="KURS_Rezultat">
+              <PropertyRef Name="Kod_registratsii" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Sobaka_Poroda">
+          <End Role="KURS_Poroda" Type="Self.KURS_Poroda" Multiplicity="1" />
+          <End Role="KURS_Sobaka" Type="Self.KURS_Sobaka" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KURS_Poroda">
+              <PropertyRef Name="Kod_porody" />
+            </Principal>
+            <Dependent Role="KURS_Sobaka">
+              <PropertyRef Name="Kod_porody" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Sobaka_Vladelec">
+          <End Role="KURS_Vladelec" Type="Self.KURS_Vladelec" Multiplicity="1" />
+          <End Role="KURS_Sobaka" Type="Self.KURS_Sobaka" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KURS_Vladelec">
+              <PropertyRef Name="Kod_vladeltsa" />
+            </Principal>
+            <Dependent Role="KURS_Sobaka">
+              <PropertyRef Name="Kod_vladeltsa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище user50_dbModelContainer">
+          <EntitySet Name="KURS_Dopusk_porody" EntityType="Self.KURS_Dopusk_porody" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KURS_Polzovatel" EntityType="Self.KURS_Polzovatel" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KURS_Poroda" EntityType="Self.KURS_Poroda" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KURS_Registratsiya" EntityType="Self.KURS_Registratsiya" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KURS_Rezultat" EntityType="Self.KURS_Rezultat" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KURS_Rol" EntityType="Self.KURS_Rol" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KURS_Sobaka" EntityType="Self.KURS_Sobaka" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KURS_Vladelec" EntityType="Self.KURS_Vladelec" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KURS_Vystavka" EntityType="Self.KURS_Vystavka" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="KURS_Zayavka_Usynovlenie" EntityType="Self.KURS_Zayavka_Usynovlenie" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__KURS_Zaya__Kod_s__05E3CDB6" Association="Self.FK__KURS_Zaya__Kod_s__05E3CDB6">
+            <End Role="KURS_Sobaka" EntitySet="KURS_Sobaka" />
+            <End Role="KURS_Zayavka_Usynovlenie" EntitySet="KURS_Zayavka_Usynovlenie" />
+          </AssociationSet>
+          <AssociationSet Name="FK__KURS_Zaya__Kod_v__06D7F1EF" Association="Self.FK__KURS_Zaya__Kod_v__06D7F1EF">
+            <End Role="KURS_Vladelec" EntitySet="KURS_Vladelec" />
+            <End Role="KURS_Zayavka_Usynovlenie" EntitySet="KURS_Zayavka_Usynovlenie" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Dopusk_Poroda" Association="Self.FK_Dopusk_Poroda">
+            <End Role="KURS_Poroda" EntitySet="KURS_Poroda" />
+            <End Role="KURS_Dopusk_porody" EntitySet="KURS_Dopusk_porody" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Dopusk_Vystavka" Association="Self.FK_Dopusk_Vystavka">
+            <End Role="KURS_Vystavka" EntitySet="KURS_Vystavka" />
+            <End Role="KURS_Dopusk_porody" EntitySet="KURS_Dopusk_porody" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Polzovatel_Rol1" Association="Self.FK_Polzovatel_Rol1">
+            <End Role="KURS_Rol" EntitySet="KURS_Rol" />
+            <End Role="KURS_Polzovatel" EntitySet="KURS_Polzovatel" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Polzovatel_Vladelec" Association="Self.FK_Polzovatel_Vladelec">
+            <End Role="KURS_Vladelec" EntitySet="KURS_Vladelec" />
+            <End Role="KURS_Polzovatel" EntitySet="KURS_Polzovatel" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Registratsiya_Sobaka" Association="Self.FK_Registratsiya_Sobaka">
+            <End Role="KURS_Sobaka" EntitySet="KURS_Sobaka" />
+            <End Role="KURS_Registratsiya" EntitySet="KURS_Registratsiya" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Registratsiya_Vystavka" Association="Self.FK_Registratsiya_Vystavka">
+            <End Role="KURS_Vystavka" EntitySet="KURS_Vystavka" />
+            <End Role="KURS_Registratsiya" EntitySet="KURS_Registratsiya" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Rezultat_Registratsiya" Association="Self.FK_Rezultat_Registratsiya">
+            <End Role="KURS_Registratsiya" EntitySet="KURS_Registratsiya" />
+            <End Role="KURS_Rezultat" EntitySet="KURS_Rezultat" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Sobaka_Poroda" Association="Self.FK_Sobaka_Poroda">
+            <End Role="KURS_Poroda" EntitySet="KURS_Poroda" />
+            <End Role="KURS_Sobaka" EntitySet="KURS_Sobaka" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Sobaka_Vladelec" Association="Self.FK_Sobaka_Vladelec">
+            <End Role="KURS_Vladelec" EntitySet="KURS_Vladelec" />
+            <End Role="KURS_Sobaka" EntitySet="KURS_Sobaka" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="user50_dbModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="user50_dbEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="KURS_Dopusk_porody" EntityType="user50_dbModel.KURS_Dopusk_porody" />
+          <EntitySet Name="KURS_Polzovatel" EntityType="user50_dbModel.KURS_Polzovatel" />
+          <EntitySet Name="KURS_Poroda" EntityType="user50_dbModel.KURS_Poroda" />
+          <EntitySet Name="KURS_Registratsiya" EntityType="user50_dbModel.KURS_Registratsiya" />
+          <EntitySet Name="KURS_Rezultat" EntityType="user50_dbModel.KURS_Rezultat" />
+          <EntitySet Name="KURS_Rol" EntityType="user50_dbModel.KURS_Rol" />
+          <EntitySet Name="KURS_Sobaka" EntityType="user50_dbModel.KURS_Sobaka" />
+          <EntitySet Name="KURS_Vladelec" EntityType="user50_dbModel.KURS_Vladelec" />
+          <EntitySet Name="KURS_Vystavka" EntityType="user50_dbModel.KURS_Vystavka" />
+          <EntitySet Name="KURS_Zayavka_Usynovlenie" EntityType="user50_dbModel.KURS_Zayavka_Usynovlenie" />
+          <AssociationSet Name="FK_Dopusk_Poroda" Association="user50_dbModel.FK_Dopusk_Poroda">
+            <End Role="KURS_Poroda" EntitySet="KURS_Poroda" />
+            <End Role="KURS_Dopusk_porody" EntitySet="KURS_Dopusk_porody" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Dopusk_Vystavka" Association="user50_dbModel.FK_Dopusk_Vystavka">
+            <End Role="KURS_Vystavka" EntitySet="KURS_Vystavka" />
+            <End Role="KURS_Dopusk_porody" EntitySet="KURS_Dopusk_porody" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Polzovatel_Rol1" Association="user50_dbModel.FK_Polzovatel_Rol1">
+            <End Role="KURS_Rol" EntitySet="KURS_Rol" />
+            <End Role="KURS_Polzovatel" EntitySet="KURS_Polzovatel" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Polzovatel_Vladelec" Association="user50_dbModel.FK_Polzovatel_Vladelec">
+            <End Role="KURS_Vladelec" EntitySet="KURS_Vladelec" />
+            <End Role="KURS_Polzovatel" EntitySet="KURS_Polzovatel" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Sobaka_Poroda" Association="user50_dbModel.FK_Sobaka_Poroda">
+            <End Role="KURS_Poroda" EntitySet="KURS_Poroda" />
+            <End Role="KURS_Sobaka" EntitySet="KURS_Sobaka" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Registratsiya_Sobaka" Association="user50_dbModel.FK_Registratsiya_Sobaka">
+            <End Role="KURS_Sobaka" EntitySet="KURS_Sobaka" />
+            <End Role="KURS_Registratsiya" EntitySet="KURS_Registratsiya" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Registratsiya_Vystavka" Association="user50_dbModel.FK_Registratsiya_Vystavka">
+            <End Role="KURS_Vystavka" EntitySet="KURS_Vystavka" />
+            <End Role="KURS_Registratsiya" EntitySet="KURS_Registratsiya" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Rezultat_Registratsiya" Association="user50_dbModel.FK_Rezultat_Registratsiya">
+            <End Role="KURS_Registratsiya" EntitySet="KURS_Registratsiya" />
+            <End Role="KURS_Rezultat" EntitySet="KURS_Rezultat" />
+          </AssociationSet>
+          <AssociationSet Name="FK__KURS_Zaya__Kod_s__05E3CDB6" Association="user50_dbModel.FK__KURS_Zaya__Kod_s__05E3CDB6">
+            <End Role="KURS_Sobaka" EntitySet="KURS_Sobaka" />
+            <End Role="KURS_Zayavka_Usynovlenie" EntitySet="KURS_Zayavka_Usynovlenie" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Sobaka_Vladelec" Association="user50_dbModel.FK_Sobaka_Vladelec">
+            <End Role="KURS_Vladelec" EntitySet="KURS_Vladelec" />
+            <End Role="KURS_Sobaka" EntitySet="KURS_Sobaka" />
+          </AssociationSet>
+          <AssociationSet Name="FK__KURS_Zaya__Kod_v__06D7F1EF" Association="user50_dbModel.FK__KURS_Zaya__Kod_v__06D7F1EF">
+            <End Role="KURS_Vladelec" EntitySet="KURS_Vladelec" />
+            <End Role="KURS_Zayavka_Usynovlenie" EntitySet="KURS_Zayavka_Usynovlenie" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="KURS_Dopusk_porody">
+          <Key>
+            <PropertyRef Name="Kod_vystavki" />
+            <PropertyRef Name="Kod_porody" />
+          </Key>
+          <Property Name="Kod_vystavki" Type="Int32" Nullable="false" />
+          <Property Name="Kod_porody" Type="Int32" Nullable="false" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="KURS_Poroda" Relationship="user50_dbModel.FK_Dopusk_Poroda" FromRole="KURS_Dopusk_porody" ToRole="KURS_Poroda" />
+          <NavigationProperty Name="KURS_Vystavka" Relationship="user50_dbModel.FK_Dopusk_Vystavka" FromRole="KURS_Dopusk_porody" ToRole="KURS_Vystavka" />
+        </EntityType>
+        <EntityType Name="KURS_Polzovatel">
+          <Key>
+            <PropertyRef Name="Kod_polzovatelya" />
+          </Key>
+          <Property Name="Kod_polzovatelya" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Login" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Parol_hash" Type="String" Nullable="false" MaxLength="64" FixedLength="false" Unicode="true" />
+          <Property Name="Kod_roli" Type="Int32" Nullable="false" />
+          <Property Name="Kod_vladeltsa" Type="Int32" />
+          <NavigationProperty Name="KURS_Rol" Relationship="user50_dbModel.FK_Polzovatel_Rol1" FromRole="KURS_Polzovatel" ToRole="KURS_Rol" />
+          <NavigationProperty Name="KURS_Vladelec" Relationship="user50_dbModel.FK_Polzovatel_Vladelec" FromRole="KURS_Polzovatel" ToRole="KURS_Vladelec" />
+        </EntityType>
+        <EntityType Name="KURS_Poroda">
+          <Key>
+            <PropertyRef Name="Kod_porody" />
+          </Key>
+          <Property Name="Kod_porody" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nazvanie" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Opisanie" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="Standart" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="KURS_Dopusk_porody" Relationship="user50_dbModel.FK_Dopusk_Poroda" FromRole="KURS_Poroda" ToRole="KURS_Dopusk_porody" />
+          <NavigationProperty Name="KURS_Sobaka" Relationship="user50_dbModel.FK_Sobaka_Poroda" FromRole="KURS_Poroda" ToRole="KURS_Sobaka" />
+        </EntityType>
+        <EntityType Name="KURS_Registratsiya">
+          <Key>
+            <PropertyRef Name="Kod_registratsii" />
+          </Key>
+          <Property Name="Kod_registratsii" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Kod_sobaki" Type="Int32" Nullable="false" />
+          <Property Name="Kod_vystavki" Type="Int32" Nullable="false" />
+          <Property Name="Data_zayavki" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Status" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="KURS_Sobaka" Relationship="user50_dbModel.FK_Registratsiya_Sobaka" FromRole="KURS_Registratsiya" ToRole="KURS_Sobaka" />
+          <NavigationProperty Name="KURS_Vystavka" Relationship="user50_dbModel.FK_Registratsiya_Vystavka" FromRole="KURS_Registratsiya" ToRole="KURS_Vystavka" />
+          <NavigationProperty Name="KURS_Rezultat" Relationship="user50_dbModel.FK_Rezultat_Registratsiya" FromRole="KURS_Registratsiya" ToRole="KURS_Rezultat" />
+        </EntityType>
+        <EntityType Name="KURS_Rezultat">
+          <Key>
+            <PropertyRef Name="Kod_rezultata" />
+          </Key>
+          <Property Name="Kod_rezultata" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Kod_registratsii" Type="Int32" Nullable="false" />
+          <Property Name="Otsenka" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Mesto" Type="Int32" />
+          <Property Name="Kommentariy" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="KURS_Registratsiya" Relationship="user50_dbModel.FK_Rezultat_Registratsiya" FromRole="KURS_Rezultat" ToRole="KURS_Registratsiya" />
+        </EntityType>
+        <EntityType Name="KURS_Rol">
+          <Key>
+            <PropertyRef Name="Kod_roli" />
+          </Key>
+          <Property Name="Kod_roli" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nazvanie_roli" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="KURS_Polzovatel" Relationship="user50_dbModel.FK_Polzovatel_Rol1" FromRole="KURS_Rol" ToRole="KURS_Polzovatel" />
+        </EntityType>
+        <EntityType Name="KURS_Sobaka">
+          <Key>
+            <PropertyRef Name="Kod_sobaki" />
+          </Key>
+          <Property Name="Kod_sobaki" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Klichka" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Kod_porody" Type="Int32" Nullable="false" />
+          <Property Name="Kod_vladeltsa" Type="Int32" Nullable="false" />
+          <Property Name="Data_rozhdeniya" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Okras" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Rodoslovnaya" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PhotoPath" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="KURS_Poroda" Relationship="user50_dbModel.FK_Sobaka_Poroda" FromRole="KURS_Sobaka" ToRole="KURS_Poroda" />
+          <NavigationProperty Name="KURS_Registratsiya" Relationship="user50_dbModel.FK_Registratsiya_Sobaka" FromRole="KURS_Sobaka" ToRole="KURS_Registratsiya" />
+          <NavigationProperty Name="KURS_Zayavka_Usynovlenie" Relationship="user50_dbModel.FK__KURS_Zaya__Kod_s__05E3CDB6" FromRole="KURS_Sobaka" ToRole="KURS_Zayavka_Usynovlenie" />
+          <NavigationProperty Name="KURS_Vladelec" Relationship="user50_dbModel.FK_Sobaka_Vladelec" FromRole="KURS_Sobaka" ToRole="KURS_Vladelec" />
+        </EntityType>
+        <EntityType Name="KURS_Vladelec">
+          <Key>
+            <PropertyRef Name="Kod_vladeltsa" />
+          </Key>
+          <Property Name="Kod_vladeltsa" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Familiya" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Imya" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Otchestvo" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Telefon" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Adres" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="KURS_Polzovatel" Relationship="user50_dbModel.FK_Polzovatel_Vladelec" FromRole="KURS_Vladelec" ToRole="KURS_Polzovatel" />
+          <NavigationProperty Name="KURS_Sobaka" Relationship="user50_dbModel.FK_Sobaka_Vladelec" FromRole="KURS_Vladelec" ToRole="KURS_Sobaka" />
+          <NavigationProperty Name="KURS_Zayavka_Usynovlenie" Relationship="user50_dbModel.FK__KURS_Zaya__Kod_v__06D7F1EF" FromRole="KURS_Vladelec" ToRole="KURS_Zayavka_Usynovlenie" />
+        </EntityType>
+        <EntityType Name="KURS_Vystavka">
+          <Key>
+            <PropertyRef Name="Kod_vystavki" />
+          </Key>
+          <Property Name="Kod_vystavki" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Naimenovanie" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Data_provedeniya" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Mesto_provedeniya" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="KURS_Dopusk_porody" Relationship="user50_dbModel.FK_Dopusk_Vystavka" FromRole="KURS_Vystavka" ToRole="KURS_Dopusk_porody" />
+          <NavigationProperty Name="KURS_Registratsiya" Relationship="user50_dbModel.FK_Registratsiya_Vystavka" FromRole="KURS_Vystavka" ToRole="KURS_Registratsiya" />
+        </EntityType>
+        <EntityType Name="KURS_Zayavka_Usynovlenie">
+          <Key>
+            <PropertyRef Name="Kod_zayavki" />
+          </Key>
+          <Property Name="Kod_zayavki" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Kod_sobaki" Type="Int32" Nullable="false" />
+          <Property Name="Kod_vladeltsa" Type="Int32" Nullable="false" />
+          <Property Name="Data_zayavki" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Status" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Kommentariy" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="KURS_Sobaka" Relationship="user50_dbModel.FK__KURS_Zaya__Kod_s__05E3CDB6" FromRole="KURS_Zayavka_Usynovlenie" ToRole="KURS_Sobaka" />
+          <NavigationProperty Name="KURS_Vladelec" Relationship="user50_dbModel.FK__KURS_Zaya__Kod_v__06D7F1EF" FromRole="KURS_Zayavka_Usynovlenie" ToRole="KURS_Vladelec" />
+        </EntityType>
+        <Association Name="FK_Dopusk_Poroda">
+          <End Type="user50_dbModel.KURS_Poroda" Role="KURS_Poroda" Multiplicity="1" />
+          <End Type="user50_dbModel.KURS_Dopusk_porody" Role="KURS_Dopusk_porody" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KURS_Poroda">
+              <PropertyRef Name="Kod_porody" />
+            </Principal>
+            <Dependent Role="KURS_Dopusk_porody">
+              <PropertyRef Name="Kod_porody" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Dopusk_Vystavka">
+          <End Type="user50_dbModel.KURS_Vystavka" Role="KURS_Vystavka" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="user50_dbModel.KURS_Dopusk_porody" Role="KURS_Dopusk_porody" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KURS_Vystavka">
+              <PropertyRef Name="Kod_vystavki" />
+            </Principal>
+            <Dependent Role="KURS_Dopusk_porody">
+              <PropertyRef Name="Kod_vystavki" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Polzovatel_Rol1">
+          <End Type="user50_dbModel.KURS_Rol" Role="KURS_Rol" Multiplicity="1" />
+          <End Type="user50_dbModel.KURS_Polzovatel" Role="KURS_Polzovatel" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KURS_Rol">
+              <PropertyRef Name="Kod_roli" />
+            </Principal>
+            <Dependent Role="KURS_Polzovatel">
+              <PropertyRef Name="Kod_roli" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Polzovatel_Vladelec">
+          <End Type="user50_dbModel.KURS_Vladelec" Role="KURS_Vladelec" Multiplicity="0..1" />
+          <End Type="user50_dbModel.KURS_Polzovatel" Role="KURS_Polzovatel" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KURS_Vladelec">
+              <PropertyRef Name="Kod_vladeltsa" />
+            </Principal>
+            <Dependent Role="KURS_Polzovatel">
+              <PropertyRef Name="Kod_vladeltsa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Sobaka_Poroda">
+          <End Type="user50_dbModel.KURS_Poroda" Role="KURS_Poroda" Multiplicity="1" />
+          <End Type="user50_dbModel.KURS_Sobaka" Role="KURS_Sobaka" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KURS_Poroda">
+              <PropertyRef Name="Kod_porody" />
+            </Principal>
+            <Dependent Role="KURS_Sobaka">
+              <PropertyRef Name="Kod_porody" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Registratsiya_Sobaka">
+          <End Type="user50_dbModel.KURS_Sobaka" Role="KURS_Sobaka" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="user50_dbModel.KURS_Registratsiya" Role="KURS_Registratsiya" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KURS_Sobaka">
+              <PropertyRef Name="Kod_sobaki" />
+            </Principal>
+            <Dependent Role="KURS_Registratsiya">
+              <PropertyRef Name="Kod_sobaki" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Registratsiya_Vystavka">
+          <End Type="user50_dbModel.KURS_Vystavka" Role="KURS_Vystavka" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="user50_dbModel.KURS_Registratsiya" Role="KURS_Registratsiya" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KURS_Vystavka">
+              <PropertyRef Name="Kod_vystavki" />
+            </Principal>
+            <Dependent Role="KURS_Registratsiya">
+              <PropertyRef Name="Kod_vystavki" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Rezultat_Registratsiya">
+          <End Type="user50_dbModel.KURS_Registratsiya" Role="KURS_Registratsiya" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="user50_dbModel.KURS_Rezultat" Role="KURS_Rezultat" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KURS_Registratsiya">
+              <PropertyRef Name="Kod_registratsii" />
+            </Principal>
+            <Dependent Role="KURS_Rezultat">
+              <PropertyRef Name="Kod_registratsii" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__KURS_Zaya__Kod_s__05E3CDB6">
+          <End Type="user50_dbModel.KURS_Sobaka" Role="KURS_Sobaka" Multiplicity="1" />
+          <End Type="user50_dbModel.KURS_Zayavka_Usynovlenie" Role="KURS_Zayavka_Usynovlenie" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KURS_Sobaka">
+              <PropertyRef Name="Kod_sobaki" />
+            </Principal>
+            <Dependent Role="KURS_Zayavka_Usynovlenie">
+              <PropertyRef Name="Kod_sobaki" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Sobaka_Vladelec">
+          <End Type="user50_dbModel.KURS_Vladelec" Role="KURS_Vladelec" Multiplicity="1" />
+          <End Type="user50_dbModel.KURS_Sobaka" Role="KURS_Sobaka" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KURS_Vladelec">
+              <PropertyRef Name="Kod_vladeltsa" />
+            </Principal>
+            <Dependent Role="KURS_Sobaka">
+              <PropertyRef Name="Kod_vladeltsa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__KURS_Zaya__Kod_v__06D7F1EF">
+          <End Type="user50_dbModel.KURS_Vladelec" Role="KURS_Vladelec" Multiplicity="1" />
+          <End Type="user50_dbModel.KURS_Zayavka_Usynovlenie" Role="KURS_Zayavka_Usynovlenie" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="KURS_Vladelec">
+              <PropertyRef Name="Kod_vladeltsa" />
+            </Principal>
+            <Dependent Role="KURS_Zayavka_Usynovlenie">
+              <PropertyRef Name="Kod_vladeltsa" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище user50_dbModelContainer" CdmEntityContainer="user50_dbEntities">
+          <EntitySetMapping Name="KURS_Dopusk_porody">
+            <EntityTypeMapping TypeName="user50_dbModel.KURS_Dopusk_porody">
+              <MappingFragment StoreEntitySet="KURS_Dopusk_porody">
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="Kod_porody" ColumnName="Kod_porody" />
+                <ScalarProperty Name="Kod_vystavki" ColumnName="Kod_vystavki" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KURS_Polzovatel">
+            <EntityTypeMapping TypeName="user50_dbModel.KURS_Polzovatel">
+              <MappingFragment StoreEntitySet="KURS_Polzovatel">
+                <ScalarProperty Name="Kod_vladeltsa" ColumnName="Kod_vladeltsa" />
+                <ScalarProperty Name="Kod_roli" ColumnName="Kod_roli" />
+                <ScalarProperty Name="Parol_hash" ColumnName="Parol_hash" />
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="Kod_polzovatelya" ColumnName="Kod_polzovatelya" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KURS_Poroda">
+            <EntityTypeMapping TypeName="user50_dbModel.KURS_Poroda">
+              <MappingFragment StoreEntitySet="KURS_Poroda">
+                <ScalarProperty Name="Standart" ColumnName="Standart" />
+                <ScalarProperty Name="Opisanie" ColumnName="Opisanie" />
+                <ScalarProperty Name="Nazvanie" ColumnName="Nazvanie" />
+                <ScalarProperty Name="Kod_porody" ColumnName="Kod_porody" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KURS_Registratsiya">
+            <EntityTypeMapping TypeName="user50_dbModel.KURS_Registratsiya">
+              <MappingFragment StoreEntitySet="KURS_Registratsiya">
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Data_zayavki" ColumnName="Data_zayavki" />
+                <ScalarProperty Name="Kod_vystavki" ColumnName="Kod_vystavki" />
+                <ScalarProperty Name="Kod_sobaki" ColumnName="Kod_sobaki" />
+                <ScalarProperty Name="Kod_registratsii" ColumnName="Kod_registratsii" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KURS_Rezultat">
+            <EntityTypeMapping TypeName="user50_dbModel.KURS_Rezultat">
+              <MappingFragment StoreEntitySet="KURS_Rezultat">
+                <ScalarProperty Name="Kommentariy" ColumnName="Kommentariy" />
+                <ScalarProperty Name="Mesto" ColumnName="Mesto" />
+                <ScalarProperty Name="Otsenka" ColumnName="Otsenka" />
+                <ScalarProperty Name="Kod_registratsii" ColumnName="Kod_registratsii" />
+                <ScalarProperty Name="Kod_rezultata" ColumnName="Kod_rezultata" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KURS_Rol">
+            <EntityTypeMapping TypeName="user50_dbModel.KURS_Rol">
+              <MappingFragment StoreEntitySet="KURS_Rol">
+                <ScalarProperty Name="Nazvanie_roli" ColumnName="Nazvanie_roli" />
+                <ScalarProperty Name="Kod_roli" ColumnName="Kod_roli" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KURS_Sobaka">
+            <EntityTypeMapping TypeName="user50_dbModel.KURS_Sobaka">
+              <MappingFragment StoreEntitySet="KURS_Sobaka">
+                <ScalarProperty Name="PhotoPath" ColumnName="PhotoPath" />
+                <ScalarProperty Name="Rodoslovnaya" ColumnName="Rodoslovnaya" />
+                <ScalarProperty Name="Okras" ColumnName="Okras" />
+                <ScalarProperty Name="Data_rozhdeniya" ColumnName="Data_rozhdeniya" />
+                <ScalarProperty Name="Kod_vladeltsa" ColumnName="Kod_vladeltsa" />
+                <ScalarProperty Name="Kod_porody" ColumnName="Kod_porody" />
+                <ScalarProperty Name="Klichka" ColumnName="Klichka" />
+                <ScalarProperty Name="Kod_sobaki" ColumnName="Kod_sobaki" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KURS_Vladelec">
+            <EntityTypeMapping TypeName="user50_dbModel.KURS_Vladelec">
+              <MappingFragment StoreEntitySet="KURS_Vladelec">
+                <ScalarProperty Name="Adres" ColumnName="Adres" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Telefon" ColumnName="Telefon" />
+                <ScalarProperty Name="Otchestvo" ColumnName="Otchestvo" />
+                <ScalarProperty Name="Imya" ColumnName="Imya" />
+                <ScalarProperty Name="Familiya" ColumnName="Familiya" />
+                <ScalarProperty Name="Kod_vladeltsa" ColumnName="Kod_vladeltsa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KURS_Vystavka">
+            <EntityTypeMapping TypeName="user50_dbModel.KURS_Vystavka">
+              <MappingFragment StoreEntitySet="KURS_Vystavka">
+                <ScalarProperty Name="Mesto_provedeniya" ColumnName="Mesto_provedeniya" />
+                <ScalarProperty Name="Data_provedeniya" ColumnName="Data_provedeniya" />
+                <ScalarProperty Name="Naimenovanie" ColumnName="Naimenovanie" />
+                <ScalarProperty Name="Kod_vystavki" ColumnName="Kod_vystavki" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="KURS_Zayavka_Usynovlenie">
+            <EntityTypeMapping TypeName="user50_dbModel.KURS_Zayavka_Usynovlenie">
+              <MappingFragment StoreEntitySet="KURS_Zayavka_Usynovlenie">
+                <ScalarProperty Name="Kommentariy" ColumnName="Kommentariy" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Data_zayavki" ColumnName="Data_zayavki" />
+                <ScalarProperty Name="Kod_vladeltsa" ColumnName="Kod_vladeltsa" />
+                <ScalarProperty Name="Kod_sobaki" ColumnName="Kod_sobaki" />
+                <ScalarProperty Name="Kod_zayavki" ColumnName="Kod_zayavki" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

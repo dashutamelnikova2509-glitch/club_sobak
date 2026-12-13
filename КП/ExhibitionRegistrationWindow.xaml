@@ -1,0 +1,31 @@
+﻿<Window x:Class="КП.ExhibitionRegistrationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:КП"
+        mc:Ignorable="d"
+        Title="Регистрация на выставку" Height="400" Width="500"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource BackgroundBrush}">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" x:Name="TbExhibitionInfo" FontSize="16" FontWeight="Bold" 
+                   Foreground="{StaticResource PrimaryDarkBrush}" Margin="0,0,0,10" TextWrapping="Wrap"/>
+
+        <TextBlock Grid.Row="1" Text="Выберите собаку для участия:" FontWeight="SemiBold" Margin="0,0,0,8"/>
+
+        <ListBox Grid.Row="2" x:Name="LbDogs" DisplayMemberPath="DisplayName" Margin="0,0,0,10"/>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Зарегистрировать" Click="BtnRegister_Click" Style="{StaticResource PrimaryButton}" Width="150" Margin="0,0,10,0"/>
+            <Button Content="Отмена" Click="BtnCancel_Click" Width="100" Background="Gray" Foreground="White" BorderThickness="0"/>
+        </StackPanel>
+    </Grid>
+</Window>

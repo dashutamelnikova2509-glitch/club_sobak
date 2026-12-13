@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="b79f63c358e644b4a2ca0e0ac82c97e9" Name="Diagram1" ZoomLevel="74">
+        <EntityTypeShape EntityType="user50_dbModel.KURS_Dopusk_porody" Width="1.5" PointX="5.25" PointY="0.75" />
+        <EntityTypeShape EntityType="user50_dbModel.KURS_Polzovatel" Width="1.5" PointX="6" PointY="7.5" />
+        <EntityTypeShape EntityType="user50_dbModel.KURS_Poroda" Width="1.5" PointX="0.75" PointY="3.625" />
+        <EntityTypeShape EntityType="user50_dbModel.KURS_Registratsiya" Width="1.5" PointX="5.25" PointY="3.5" />
+        <EntityTypeShape EntityType="user50_dbModel.KURS_Rezultat" Width="1.5" PointX="7.5" PointY="11.625" />
+        <EntityTypeShape EntityType="user50_dbModel.KURS_Rol" Width="1.5" PointX="3.75" PointY="12" />
+        <EntityTypeShape EntityType="user50_dbModel.KURS_Sobaka" Width="1.5" PointX="3" PointY="7.125" />
+        <EntityTypeShape EntityType="user50_dbModel.KURS_Vladelec" Width="1.5" PointX="0.75" PointY="7.25" />
+        <EntityTypeShape EntityType="user50_dbModel.KURS_Vystavka" Width="1.5" PointX="3" PointY="3.625" />
+        <EntityTypeShape EntityType="user50_dbModel.KURS_Zayavka_Usynovlenie" Width="1.5" PointX="8.25" PointY="7.5" />
+        <AssociationConnector Association="user50_dbModel.FK_Dopusk_Poroda" />
+        <AssociationConnector Association="user50_dbModel.FK_Dopusk_Vystavka" />
+        <AssociationConnector Association="user50_dbModel.FK_Polzovatel_Rol1" />
+        <AssociationConnector Association="user50_dbModel.FK_Polzovatel_Vladelec" />
+        <AssociationConnector Association="user50_dbModel.FK_Sobaka_Poroda" />
+        <AssociationConnector Association="user50_dbModel.FK_Registratsiya_Sobaka" />
+        <AssociationConnector Association="user50_dbModel.FK_Registratsiya_Vystavka" />
+        <AssociationConnector Association="user50_dbModel.FK_Rezultat_Registratsiya" />
+        <AssociationConnector Association="user50_dbModel.FK__KURS_Zaya__Kod_s__05E3CDB6" />
+        <AssociationConnector Association="user50_dbModel.FK_Sobaka_Vladelec" />
+        <AssociationConnector Association="user50_dbModel.FK__KURS_Zaya__Kod_v__06D7F1EF" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
